@@ -23,10 +23,6 @@ if [ "$(uname)" = Darwin ]; then
     link zsh/p10k.zsh       .p10k.zsh
     link ghostty            .config/ghostty
     link clang/clang-format .clang-format
-
-    # Prompt font, existing files are kept
-    mkdir -p "$HOME/Library/Fonts"
-    cp -n fonts/*.ttf "$HOME/Library/Fonts/" || true
 else
     link bash/bashrc       .bashrc
     link bash/bash_profile .bash_profile

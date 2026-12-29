@@ -16,7 +16,7 @@ On the Mac, install the tools too:
 brew bundle --no-upgrade --file ~/.dotfiles/Brewfile
 ```
 
-`install.sh` only links configs, and on the Mac also adds the zsh plugins and font.
+`install.sh` only links configs, and on the Mac also adds the zsh plugins.
 It skips real files. Move what you need from them to `~/.shell.local`, rename them and run it again.
 
 ## Machine specific settings

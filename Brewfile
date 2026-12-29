@@ -6,3 +6,4 @@ brew "ripgrep"
 brew "tree"
 brew "tree-sitter-cli" # compiles the nvim parsers
 cask "ghostty"
+cask "font-meslo-for-powerlevel10k", args: { adopt: true } # keep a matching font that is already there
