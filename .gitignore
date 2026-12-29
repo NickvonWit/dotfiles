@@ -23,9 +23,6 @@ Temporary Items
 # Git
 .gitconfig
 
-# Plugin manager lock file
-lazy-lock.json
-
 # Compiled Lua sources
 luac.out
 
