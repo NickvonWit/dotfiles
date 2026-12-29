@@ -108,7 +108,10 @@ nnoremap("<leader>6", function()
 end, { desc = "Harpoon: jump 6" })
 
 -- ==== Undo Tree ====
-nnoremap("<leader>ut", ":UndotreeToggle<CR>", { desc = "Toggle [U]ndo[T]ree " })
+nnoremap("<leader>ut", function()
+  vim.cmd.packadd("nvim.undotree")
+  require("undotree").open()
+end, { desc = "Toggle [U]ndo[T]ree " })
 
 -- ==== Snacks ====
 local snacks = require("snacks")

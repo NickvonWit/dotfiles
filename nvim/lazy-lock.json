@@ -23,6 +23,5 @@
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "promise-async": { "branch": "main", "commit": "a1502a8d33b06cf27aa8d5b4abd4491fad7e2450" },
   "snacks.nvim": { "branch": "main", "commit": "f0b53692ffae53647b2cfd2627e8d9254994fa04" },
-  "undotree": { "branch": "master", "commit": "30e9705897f3c4a58a883f5350eaa6c36179d7ac" },
   "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" }
 }
