@@ -29,8 +29,6 @@ luac.out
 # Neovim state files
 .netrwhist
 *~
-# tmux plugins
-tmux/plugins/
 
 # Plugin directory
 plugin/packer_compiled.lua
