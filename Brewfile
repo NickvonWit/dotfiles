@@ -1,0 +1,8 @@
+# Tools these configs use on the Mac
+brew "neovim"
+brew "tmux"
+brew "fzf"
+brew "ripgrep"
+brew "tree"
+brew "tree-sitter-cli" # compiles the nvim parsers
+cask "ghostty"
