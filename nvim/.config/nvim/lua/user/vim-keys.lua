@@ -54,10 +54,10 @@ nnoremap("zR", "<cmd>lua require('ufo').openAllFolds()<CR>", { desc = "Open all 
 nnoremap("zM", "<cmd>lua require('ufo').closeAllFolds()<CR>", { desc = "Close all folds" })
 nnoremap("K", function()
   local winid = require("ufo").peekFoldedLinesUnderCursor()
-  if winid ~= nil then
-    vim.cmd("stopinsert")
+  if winid == nil then
+    vim.lsp.buf.hover()
   end
-end, { desc = "Peek folded lines" })
+end, { desc = "Peek folded lines or show hover docs" })
 
 -- ==== Quality of life shortcuts ====
 nnoremap("<leader>'", "<C-^>", { desc = "Switch to last buffer" })
