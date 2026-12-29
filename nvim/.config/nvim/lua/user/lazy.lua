@@ -27,8 +27,8 @@ require("lazy").setup({
   -- Configure any other settings here. See the documentation for more details.
   -- Colorscheme that will be used when installing plugins.
   install = {},
-  -- automatically check for plugin updates
-  checker = { enabled = true },
+  -- versions are pinned in lazy-lock.json
+  checker = { enabled = false },
 })
 
 vim.cmd.colorscheme "catppuccin-mocha"
