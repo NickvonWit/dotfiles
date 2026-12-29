@@ -179,7 +179,3 @@ nnoremap("<leader>ll", function()
     })
   end
 end, { desc = "Toggle [L]SP [l]ines" })
-
--- ==== Copilot ====
-nnoremap("<leader>ce", "<cmd>Copilot! attach<cr>", { desc = "[C]opilot [E]nable" })
-nnoremap("<leader>cd", "<cmd>Copilot detach<cr>", { desc = "[C]opilot [D]isable" })
