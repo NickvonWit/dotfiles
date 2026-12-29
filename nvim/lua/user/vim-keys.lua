@@ -137,6 +137,16 @@ nnoremap("<leader>z", function() snacks.toggle.dim():toggle() end, { desc = " To
 local gitsigns = require("gitsigns")
 nnoremap("<leader>gb", function() gitsigns.blame() end, { desc = "[G]it [B]lame" })
 nnoremap("<leader>gd", function() gitsigns.diffthis() end, { desc = "[G]it [D]iff" })
+nnoremap("<leader>gp", function() gitsigns.preview_hunk() end, { desc = "[G]it [P]review change" })
+nnoremap("<leader>gs", function() gitsigns.stage_hunk() end, { desc = "[G]it [S]tage or unstage change" })
+nnoremap("<leader>gr", function() gitsigns.reset_hunk() end, { desc = "[G]it [R]eset change" })
+xnoremap("<leader>gs", function() gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") }) end,
+  { desc = "[G]it [S]tage selection" })
+xnoremap("<leader>gr", function() gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") }) end,
+  { desc = "[G]it [R]eset selection" })
+nnoremap("<leader>nc", function() gitsigns.nav_hunk("next") end, { desc = "Goto next change" })
+nnoremap("<leader>pc", function() gitsigns.nav_hunk("prev") end, { desc = "Goto previous change" })
+nnoremap("<leader>gg", function() snacks.lazygit() end, { desc = "Lazy[G]it" })
 
 -- ==== Formatting ====
 local function format() vim.lsp.buf.format({ timeout_ms = 3000 }) end
