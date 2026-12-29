@@ -3,6 +3,7 @@ return {
     "mason-org/mason-lspconfig.nvim",
     opts = {
       ensure_installed = { "clangd", "pyright", "lua_ls" },
+      automatic_enable = false, -- servers are listed in init.lua
     },
     dependencies = {
       {

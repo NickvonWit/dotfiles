@@ -1,10 +1,20 @@
 require("user")
 
-local lsp_configs = {}
+-- Only servers that are installed on this machine get enabled
+local servers = {
+  clangd = "clangd",
+  pyright = "pyright-langserver",
+  lua_ls = "lua-language-server",
+  rust_analyzer = "rust-analyzer",
+  texlab = "texlab",
+  astro = "astro-ls",
+  cssls = "vscode-css-language-server",
+  html = "vscode-html-language-server",
+  tailwindcss = "tailwindcss-language-server",
+}
 
-for _, f in pairs(vim.api.nvim_get_runtime_file('lsp/*.lua', true)) do
-  local server_name = vim.fn.fnamemodify(f, ':t:r')
-  table.insert(lsp_configs, server_name)
+for name, cmd in pairs(servers) do
+  if vim.fn.executable(cmd) == 1 then
+    vim.lsp.enable(name)
+  end
 end
-
-vim.lsp.enable(lsp_configs)
