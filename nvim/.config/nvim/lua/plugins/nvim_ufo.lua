@@ -31,17 +31,13 @@ return {
       table.insert(newVirtText, { suffix, 'MoreMsg' })
       return newVirtText
     end
-    local capabilities = vim.lsp.protocol.make_client_capabilities()
-    capabilities.textDocument.foldingRange = {
-      dynamicRegistration = false,
-      lineFoldingOnly = true
-    }
-    local language_servers = vim.lsp.get_clients()
-    for _, ls in ipairs(language_servers) do
-      require("lspconfig")[ls].setup({
-        capabilities = capabilities
-      })
-    end
+    vim.lsp.config("*", {
+      capabilities = {
+        textDocument = {
+          foldingRange = { dynamicRegistration = false, lineFoldingOnly = true },
+        },
+      },
+    })
     require("ufo").setup({
       fold_virt_text_handler = handler
     })
