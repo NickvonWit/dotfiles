@@ -13,7 +13,7 @@ return {
     root_markers = {
         -- Earlier entries win, names in the same group count equally
         { '.clangd', 'compile_commands.json', 'compile_flags.txt' },
-        { 'build', '.git' },
+        { 'build',   '.git' },
         'Makefile',
     },
 

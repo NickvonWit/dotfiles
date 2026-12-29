@@ -59,43 +59,43 @@ vim.opt.clipboard = 'unnamedplus' -- Use system clipboard
 -- p uses the last yank, because reading the local clipboard is slow or blocked.
 -- To paste from the local machine, use the paste key of the terminal.
 if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
-  local osc52 = require("vim.ui.clipboard.osc52")
-  local last = { { "" }, "v" }
-  local function copy(reg)
-    return function(lines, regtype)
-      last = { lines, regtype }
-      osc52.copy(reg)(lines)
+    local osc52 = require("vim.ui.clipboard.osc52")
+    local last = { { "" }, "v" }
+    local function copy(reg)
+        return function(lines, regtype)
+            last = { lines, regtype }
+            osc52.copy(reg)(lines)
+        end
     end
-  end
-  local function paste() return last end
-  vim.g.clipboard = {
-    name = "OSC 52",
-    copy = { ["+"] = copy("+"), ["*"] = copy("*") },
-    paste = { ["+"] = paste, ["*"] = paste },
-  }
+    local function paste() return last end
+    vim.g.clipboard = {
+        name = "OSC 52",
+        copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+        paste = { ["+"] = paste, ["*"] = paste },
+    }
 end
 
 -- Formatting on save
 vim.api.nvim_create_autocmd("BufWritePre", {
-  group = vim.api.nvim_create_augroup("AutoFormat", { clear = true }),
-  callback = function(args) require("user.format").on_save(args.buf) end,
+    group = vim.api.nvim_create_augroup("AutoFormat", { clear = true }),
+    callback = function(args) require("user.format").on_save(args.buf) end,
 })
 
 -- Diagnostic Config
 vim.diagnostic.config {
-  severity_sort = true,
-  virtual_text = { current_line = false }, -- the current line uses virtual_lines
-  virtual_lines = { current_line = true },
+    severity_sort = true,
+    virtual_text = { current_line = false }, -- the current line uses virtual_lines
+    virtual_lines = { current_line = true },
 
-  float = { border = 'rounded', source = 'if_many' },
-  underline = { severity = vim.diagnostic.severity.ERROR },
+    float = { border = 'rounded', source = 'if_many' },
+    underline = { severity = vim.diagnostic.severity.ERROR },
 
-  signs = {
-    text = {
-      [vim.diagnostic.severity.ERROR] = '󰅚 ',
-      [vim.diagnostic.severity.WARN] = '󰀪 ',
-      [vim.diagnostic.severity.INFO] = '󰋽 ',
-      [vim.diagnostic.severity.HINT] = '󰌶 ',
+    signs = {
+        text = {
+            [vim.diagnostic.severity.ERROR] = '󰅚 ',
+            [vim.diagnostic.severity.WARN] = '󰀪 ',
+            [vim.diagnostic.severity.INFO] = '󰋽 ',
+            [vim.diagnostic.severity.HINT] = '󰌶 ',
+        },
     },
-  },
 }
