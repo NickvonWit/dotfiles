@@ -3,7 +3,13 @@ return {
   event = "VeryLazy",
   opts = {
     spec = {
-      { "<leader>x", group = "Trouble" }
+      { "<leader>c", group = "Code" },
+      { "<leader>f", group = "Find / format" },
+      { "<leader>g", group = "Git" },
+      { "<leader>h", group = "Harpoon" },
+      { "<leader>n", group = "Next" },
+      { "<leader>p", group = "Previous" },
+      { "<leader>t", group = "Toggle" },
     }
   },
   keys = {
@@ -14,6 +20,5 @@ return {
       end,
       desc = "Which-key?",
     },
-    { "<leader>x", group = "+Trouble" }
   },
 }

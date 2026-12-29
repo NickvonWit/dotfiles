@@ -40,8 +40,7 @@ end)
 
 
 -- ==== General keymaps =====
-nnoremap("<leader>h", ":nohlsearch<CR>",
-  { desc = " Clear search highlight ", silent = true })
+nnoremap("<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
 nnoremap("L", "$", { desc = "Jump to end of line" })
 vnoremap("L", "$", { desc = "Jump to end of line" })
@@ -125,6 +124,9 @@ nnoremap("<leader>fa", function()
 end, { desc = "Find all files" })
 nnoremap("<leader>fs", function() snacks.picker.lsp_symbols() end, { desc = "Find symbols" })
 nnoremap("<leader>fr", function() snacks.picker.resume() end, { desc = "Resume last search" })
+
+-- Scratch buffer
+nnoremap("<leader>.", function() snacks.scratch() end, { desc = "Toggle scratch buffer" })
 
 -- Git
 nnoremap("<leader>og", function() snacks.gitbrowse() end, { desc = "[O]pen [G]it" })
