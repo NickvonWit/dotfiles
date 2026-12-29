@@ -2,7 +2,8 @@ return {
   {
     "mason-org/mason-lspconfig.nvim",
     opts = {
-      ensure_installed = { "clangd", "pyright", "lua_ls" },
+      -- Clusters use what is in PATH, e.g. clangd from a module
+      ensure_installed = vim.fn.has("mac") == 1 and { "clangd", "pyright", "lua_ls" } or {},
       automatic_enable = false, -- servers are listed in init.lua
     },
     dependencies = {
