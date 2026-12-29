@@ -38,5 +38,6 @@ Versions are pinned in `lazy-lock.json`.
 * To update: run `:Lazy update` on the Mac, test it, then commit `lazy-lock.json`.
 
 Saving formats new files completely, and only your changed lines in files tracked by git.
+For Python on clusters, install `ruff` yourself, e.g. `pip install --user ruff`.
 
 Without the tree-sitter CLI, languages that Neovim has no parser for use regex highlighting.

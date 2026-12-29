@@ -4,6 +4,7 @@ require("user")
 local servers = {
   clangd = "clangd",
   pyright = "pyright-langserver",
+  ruff = "ruff",
   lua_ls = "lua-language-server",
   rust_analyzer = "rust-analyzer",
   texlab = "texlab",
