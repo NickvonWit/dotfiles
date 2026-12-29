@@ -55,6 +55,26 @@ vim.opt.updatetime = 250 -- Reduce update time to make vim feel nicer
 -- Clipboard
 vim.opt.clipboard = 'unnamedplus' -- Use system clipboard
 
+-- Over SSH, yanks go to the local machine through the terminal (OSC 52).
+-- p uses the last yank, because reading the local clipboard is slow or blocked.
+-- To paste from the local machine, use the paste key of the terminal.
+if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local last = { { "" }, "v" }
+  local function copy(reg)
+    return function(lines, regtype)
+      last = { lines, regtype }
+      osc52.copy(reg)(lines)
+    end
+  end
+  local function paste() return last end
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
+end
+
 -- Formatting on save
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("AutoFormat", { clear = true }),
