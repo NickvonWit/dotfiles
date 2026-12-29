@@ -1,43 +1,12 @@
 # macOS
 .DS_Store
-.AppleDouble
-.LSOverride
-
-# macOS Finder
-Icon?
 ._*
 
-# macOS Quick Look
-*.qlgenerator
-
-# macOS Spotlight
-.AppleDB
-.AppleDesktop
-Network Trash Folder
-Temporary Items
-.apdisk
-
-# Backup directory
-.dotfiles_backup
-
-# Git
-.gitconfig
-
-# Compiled Lua sources
-luac.out
-
-# Neovim state files
-.netrwhist
-*~
-
-# Plugin directory
-plugin/packer_compiled.lua
-
-# LSP data
+# Tool caches
+.cache/
 .luarc.json
-
-# Log files
 *.log
 
-# Cache directories
-.cache/
+# Leftovers from the old setup
+/.dotfiles_backup/
+/.gitconfig
