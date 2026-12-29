@@ -11,8 +11,10 @@ return {
     offsetEncoding = { 'utf-8', 'utf-16' },
 
     root_markers = {
-        'build/',
-        'Makefile'
+        -- Earlier entries win, names in the same group count equally
+        { '.clangd', 'compile_commands.json', 'compile_flags.txt' },
+        { 'build', '.git' },
+        'Makefile',
     },
 
     capabilities = {

@@ -16,13 +16,13 @@ link nvim      .config/nvim
 link tmux      .config/tmux
 link git       .config/git
 link vim/vimrc .vimrc
+link clang/clang-format .clang-format
 
 if [ "$(uname)" = Darwin ]; then
     git submodule update --init
     link zsh/zshrc          .zshrc
     link zsh/p10k.zsh       .p10k.zsh
     link ghostty            .config/ghostty
-    link clang/clang-format .clang-format
     link clang/clang-tidy   .clang-tidy
 else
     link bash/bashrc       .bashrc
