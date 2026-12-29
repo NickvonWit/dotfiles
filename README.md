@@ -16,7 +16,8 @@ On the Mac, install the tools too:
 brew bundle --no-upgrade --file ~/.dotfiles/Brewfile
 ```
 
-`install.sh` only links configs, and on the Mac also adds the zsh plugins.
+`install.sh` links configs and downloads the pinned tmux plugins, and on the Mac also the zsh plugins.
+Run it again after `git pull` if plugin versions changed.
 It skips real files. Move what you need from them to `~/.shell.local`, rename them and run it again.
 
 ## Machine specific settings

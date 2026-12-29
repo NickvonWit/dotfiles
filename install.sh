@@ -25,6 +25,7 @@ if [ "$(uname)" = Darwin ]; then
     link ghostty            .config/ghostty
     link clang/clang-tidy   .clang-tidy
 else
+    git submodule update --init tmux/plugins
     link bash/bashrc       .bashrc
     link bash/bash_profile .bash_profile
 fi
