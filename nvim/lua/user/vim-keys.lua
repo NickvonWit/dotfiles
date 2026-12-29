@@ -155,8 +155,21 @@ xnoremap("<leader>fm", format, { desc = "[F]or[m]at selection" })
 nnoremap("<leader>tf", function() require("user.format").toggle() end, { desc = "[T]oggle [F]ormat on save" })
 
 -- ==== Mason/Lsp ====
+-- Built in: grn rename, grr references, gra code action, gri implementation
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("LspKeys", { clear = true }),
+  callback = function(args)
+    nnoremap("gd", function() snacks.picker.lsp_definitions() end, { buffer = args.buf, desc = "[G]oto [D]efinition" })
+  end,
+})
 nnoremap("<leader>ca", vim.lsp.buf.code_action, { desc = "[C]ode [A]ction" })
 xnoremap("<leader>ca", vim.lsp.buf.code_action, { desc = "[C]ode [A]ction" })
+nnoremap("<leader>ch", "<cmd>LspClangdSwitchSourceHeader<cr>", { desc = "Switch [C]++ [H]eader/source" })
+nnoremap("<leader>ti", function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = "[T]oggle [I]nlay hints" })
+nnoremap("<leader>nr", function() snacks.words.jump(1, true) end, { desc = "Goto next reference" })
+nnoremap("<leader>pr", function() snacks.words.jump(-1, true) end, { desc = "Goto previous reference" })
 nnoremap("<leader>cm", "<cmd>Mason<cr>", { desc = "Mason" })
 nnoremap("<leader>so", "<cmd>Outline<cr>", { desc = "[S]ymbols [O]utline" })
 nnoremap("<leader>td", function()

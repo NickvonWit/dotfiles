@@ -14,6 +14,7 @@ return {
       picker = { enabled = true, sources = { files = { layout = "ivy" } } },
       quickfile = { enabled = true },
       scroll = { enabled = true },
+      words = { enabled = true },
       zen = { enabled = true },
       dashboard = {
         enabled = true,
