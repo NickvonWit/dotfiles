@@ -141,7 +141,7 @@ nnoremap("<leader>gd", function() gitsigns.diffthis() end, { desc = "[G]it [D]if
 
 -- ==== Mason/Lsp ====
 nnoremap("<leader>cm", "<cmd>Mason<cr>", { desc = "Mason" })
-nnoremap("<leader>so", "<cmd>Outline<cr>)", { desc = "[S]ymbols [O]utline" })
+nnoremap("<leader>so", "<cmd>Outline<cr>", { desc = "[S]ymbols [O]utline" })
 nnoremap("<leader>td", function()
   vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end, { desc = "[T]oggle [D]iagnostic" })
