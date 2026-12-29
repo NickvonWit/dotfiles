@@ -23,6 +23,7 @@ if [ "$(uname)" = Darwin ]; then
     link zsh/p10k.zsh       .p10k.zsh
     link ghostty            .config/ghostty
     link clang/clang-format .clang-format
+    link clang/clang-tidy   .clang-tidy
 else
     link bash/bashrc       .bashrc
     link bash/bash_profile .bash_profile
