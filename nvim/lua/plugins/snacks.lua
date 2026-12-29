@@ -11,6 +11,7 @@ return {
       gitbrowse = { enabled = true },
       indent = { enabled = true },
       notifier = { enabled = true, timeout = 3000, },
+      picker = { enabled = true, sources = { files = { layout = "ivy" } } },
       quickfile = { enabled = true },
       scroll = { enabled = true },
       zen = { enabled = true },

@@ -110,23 +110,19 @@ end, { desc = "Harpoon: jump 6" })
 -- ==== Undo Tree ====
 nnoremap("<leader>ut", ":UndotreeToggle<CR>", { desc = "Toggle [U]ndo[T]ree " })
 
--- ==== Telescope ====
-local telescope = require("telescope.builtin")
-
-nnoremap("<leader>fb", telescope.buffers, { desc = "Telescope: search buffers" })
-nnoremap("<leader>fg", telescope.live_grep, { desc = "Telescope: live grep" })
-nnoremap("<leader>fh", telescope.help_tags, { desc = "Telescope: help tags" })
-nnoremap("<leader>ff", telescope.find_files, { desc = "Telescope: find files" })
-nnoremap("<leader>fa", function()
-  telescope.find_files({
-    hidden = true,
-    no_ignore = true,
-    follow = true,
-  })
-end, { desc = "Telescope: find all files" })
-
 -- ==== Snacks ====
 local snacks = require("snacks")
+-- Picker
+nnoremap("<leader>fb", function() snacks.picker.buffers() end, { desc = "Find buffers" })
+nnoremap("<leader>fg", function() snacks.picker.grep() end, { desc = "Live grep" })
+nnoremap("<leader>fh", function() snacks.picker.help() end, { desc = "Find help" })
+nnoremap("<leader>ff", function() snacks.picker.files() end, { desc = "Find files" })
+nnoremap("<leader>fa", function()
+  snacks.picker.files({ hidden = true, ignored = true, follow = true })
+end, { desc = "Find all files" })
+nnoremap("<leader>fs", function() snacks.picker.lsp_symbols() end, { desc = "Find symbols" })
+nnoremap("<leader>fr", function() snacks.picker.resume() end, { desc = "Resume last search" })
+
 -- Git
 nnoremap("<leader>og", function() snacks.gitbrowse() end, { desc = "[O]pen [G]it" })
 
@@ -146,6 +142,8 @@ xnoremap("<leader>fm", format, { desc = "[F]or[m]at selection" })
 nnoremap("<leader>tf", function() require("user.format").toggle() end, { desc = "[T]oggle [F]ormat on save" })
 
 -- ==== Mason/Lsp ====
+nnoremap("<leader>ca", vim.lsp.buf.code_action, { desc = "[C]ode [A]ction" })
+xnoremap("<leader>ca", vim.lsp.buf.code_action, { desc = "[C]ode [A]ction" })
 nnoremap("<leader>cm", "<cmd>Mason<cr>", { desc = "Mason" })
 nnoremap("<leader>so", "<cmd>Outline<cr>", { desc = "[S]ymbols [O]utline" })
 nnoremap("<leader>td", function()

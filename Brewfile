@@ -3,6 +3,7 @@ brew "neovim"
 brew "tmux"
 brew "fzf"
 brew "ripgrep"
+brew "fd"
 brew "tree"
 brew "tree-sitter-cli" # compiles the nvim parsers
 cask "ghostty"
