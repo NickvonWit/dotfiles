@@ -139,6 +139,12 @@ local gitsigns = require("gitsigns")
 nnoremap("<leader>gb", function() gitsigns.blame() end, { desc = "[G]it [B]lame" })
 nnoremap("<leader>gd", function() gitsigns.diffthis() end, { desc = "[G]it [D]iff" })
 
+-- ==== Formatting ====
+local function format() vim.lsp.buf.format({ timeout_ms = 3000 }) end
+nnoremap("<leader>fm", format, { desc = "[F]or[m]at file" })
+xnoremap("<leader>fm", format, { desc = "[F]or[m]at selection" })
+nnoremap("<leader>tf", function() require("user.format").toggle() end, { desc = "[T]oggle [F]ormat on save" })
+
 -- ==== Mason/Lsp ====
 nnoremap("<leader>cm", "<cmd>Mason<cr>", { desc = "Mason" })
 nnoremap("<leader>so", "<cmd>Outline<cr>", { desc = "[S]ymbols [O]utline" })

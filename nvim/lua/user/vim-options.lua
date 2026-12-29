@@ -58,15 +58,7 @@ vim.opt.clipboard = 'unnamedplus' -- Use system clipboard
 -- Formatting on save
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("AutoFormat", { clear = true }),
-  callback = function()
-    -- Format only if there's at least one LSP client with formatting capability
-    if #vim.lsp.get_clients({
-          bufnr = 0,
-          method = "textDocument/formatting"
-        }) > 0 then
-      vim.lsp.buf.format({ async = false })
-    end
-  end,
+  callback = function(args) require("user.format").on_save(args.buf) end,
 })
 
 -- Diagnostic Config
