@@ -39,5 +39,6 @@ Versions are pinned in `lazy-lock.json`.
 
 Saving formats new files completely, and only your changed lines in files tracked by git.
 For Python on clusters, install `ruff` yourself, e.g. `pip install --user ruff`.
+For Bash on clusters, run `:MasonInstall shfmt shellcheck bash-language-server` (the last one needs `npm`).
 
 Without the tree-sitter CLI, languages that Neovim has no parser for use regex highlighting.

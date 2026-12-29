@@ -5,6 +5,7 @@ local servers = {
     clangd = "clangd",
     pyright = "pyright-langserver",
     ruff = "ruff",
+    bashls = "bash-language-server", -- uses shfmt and shellcheck if installed
     lua_ls = "lua-language-server",
     rust_analyzer = "rust-analyzer",
     texlab = "texlab",

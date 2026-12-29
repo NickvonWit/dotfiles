@@ -5,6 +5,8 @@ brew "fzf"
 brew "ripgrep"
 brew "fd"
 brew "lazygit"
+brew "shfmt"
+brew "shellcheck"
 brew "tree"
 brew "tree-sitter-cli" # compiles the nvim parsers
 cask "ghostty"
