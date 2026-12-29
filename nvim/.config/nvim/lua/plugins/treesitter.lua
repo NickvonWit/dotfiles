@@ -12,11 +12,8 @@ return {
   "nvim-treesitter/nvim-treesitter",
   branch = "main",
   lazy = false,
-  build = function()
-    if vim.fn.executable("tree-sitter") == 1 then
-      vim.cmd("TSUpdate")
-    end
-  end,
+  -- As a string, lazy.nvim loads the plugin before running the command
+  build = vim.fn.executable("tree-sitter") == 1 and ":TSUpdate" or false,
   config = function()
     if vim.fn.executable("tree-sitter") == 1 then
       require("nvim-treesitter").install(parsers)
