@@ -50,8 +50,9 @@ return {
     'saghen/blink.pairs',
     version = '*', -- (recommended) only required with prebuild binaries
 
-    -- Download prebuild binaries from GitHub releases
-    dependencies = 'saghen/blink.download',
+    -- v0.6+ needs blink.lib and downloads its native library itself
+    dependencies = 'saghen/blink.lib',
+    build = function() require('blink.pairs').download():pwait(60000) end,
 
     --- @module 'blink.pairs'
     --- @type blink.pairs.Config
