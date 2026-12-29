@@ -84,7 +84,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 -- Diagnostic Config
 vim.diagnostic.config {
   severity_sort = true,
-  virtual_text = true,
+  virtual_text = { current_line = false }, -- the current line uses virtual_lines
   virtual_lines = { current_line = true },
 
   float = { border = 'rounded', source = 'if_many' },
