@@ -40,7 +40,7 @@ source "$DOTFILES/shell/common.sh"
 # ---- Prompt and plugins (git submodules) ----
 if [[ -r "$DOTFILES/zsh/plugins/powerlevel10k/powerlevel10k.zsh-theme" ]]; then
     source "$DOTFILES/zsh/plugins/powerlevel10k/powerlevel10k.zsh-theme"
-    source "$DOTFILES/zsh/.p10k.zsh"
+    source "$DOTFILES/zsh/p10k.zsh"
     source "$DOTFILES/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
     bindkey '^ ' autosuggest-accept
     # Has to be loaded last
