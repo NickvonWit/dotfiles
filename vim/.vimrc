@@ -35,12 +35,6 @@ set ruler
 " Syntax highlighting for specific file types
 autocmd FileType python setlocal expandtab shiftwidth=4 tabstop=4
 
-" Enable auto-pairing of brackets, quotes, etc.
-inoremap ( ()<Left>
-inoremap [ []<Left>
-inoremap { {}<Left>
-inoremap " ""<Left>
-inoremap ' ''<Left>
 
 " Enable path completion with <Tab>
 set wildmenu
