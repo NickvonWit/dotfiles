@@ -5,36 +5,19 @@ Neovim uses the same config and plugin versions everywhere.
 
 ## Setup
 
-Move existing files out of the way first, `ln` will not overwrite them.
-
-Everywhere:
-
 ```sh
 git clone https://github.com/NickvonWit/dotfiles.git ~/.dotfiles
-mkdir -p ~/.config
-ln -s ~/.dotfiles/nvim/.config/nvim ~/.config/nvim
-ln -s ~/.dotfiles/tmux/.config/tmux ~/.config/tmux
-ln -s ~/.dotfiles/git/.config/git ~/.config/git
-ln -s ~/.dotfiles/vim/.vimrc ~/.vimrc
+~/.dotfiles/install.sh
 ```
 
-Clusters:
+On the Mac, install the tools too:
 
 ```sh
-ln -s ~/.dotfiles/bash/.bashrc ~/.bashrc
-ln -s ~/.dotfiles/bash/.bash_profile ~/.bash_profile
+brew bundle --no-upgrade --file ~/.dotfiles/Brewfile
 ```
 
-Mac:
-
-```sh
-git -C ~/.dotfiles submodule update --init
-brew install tree-sitter-cli
-ln -s ~/.dotfiles/zsh/.zshrc ~/.zshrc
-ln -s ~/.dotfiles/zsh/.p10k.zsh ~/.p10k.zsh
-ln -s ~/.dotfiles/ghostty/.config/ghostty ~/.config/ghostty
-ln -s ~/.dotfiles/clang/.clang-format ~/.clang-format
-```
+`install.sh` only links configs, and on the Mac also adds the zsh plugins and font.
+It skips real files. Move what you need from them to `~/.shell.local`, rename them and run it again.
 
 ## Machine specific settings
 
